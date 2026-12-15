@@ -6,7 +6,7 @@ package hotelbookingguestmanager;
 
 /**
  *
- * @author User
+ * @author ADmin
  */
 public class BookingQueue {
 
@@ -32,9 +32,9 @@ public class BookingQueue {
         return front == null;
     }
 
+    // ENQUEUE: add booking to waiting queue
     public void enqueue(BookingNode booking) {
         QueueNode newNode = new QueueNode(booking);
-
         if (isEmpty()) {
             front = newNode;
             rear = newNode;
@@ -45,21 +45,21 @@ public class BookingQueue {
         System.out.println("Guest added to waiting list!");
     }
 
+    // DEQUEUE: remove first booking
     public BookingNode dequeue() {
         if (isEmpty()) {
             System.out.println("Waiting queue is empty!");
             return null;
         }
-
         BookingNode removedBooking = front.booking;
         front = front.next;
-
         if (front == null) {
             rear = null;
         }
         return removedBooking;
     }
 
+    // PEEK: view first guest
     public BookingNode peek() {
         if (isEmpty()) {
             return null;
@@ -67,43 +67,22 @@ public class BookingQueue {
         return front.booking;
     }
 
+    // DISPLAY: show waiting queue
     public void displayQueue() {
         if (isEmpty()) {
             System.out.println("No guests in waiting list.");
             return;
         }
-
         QueueNode current = front;
         System.out.println("\n========== HOTEL WAITING QUEUE ==========");
-
         while (current != null) {
             BookingNode b = current.booking;
             System.out.println("Booking ID: " + b.bookingID);
-            // Kita guna b.guest.name sebab relationship BookingNode -> GuestNode
-            System.out.println("Guest Name: " + b.guest.name); 
+            System.out.println("Guest Name: " + b.guest.name);
             System.out.println("Check-in: " + b.checkInDate);
             System.out.println("Nights: " + b.nights);
             System.out.println("--------------------------------");
             current = current.next;
         }
-    }
-
-    public void assignNextGuest(RoomNode room) {
-        if (isEmpty()) {
-            System.out.println("No guests waiting for a room.");
-            return;
-        }
-
-        if (room == null || !room.status.equalsIgnoreCase("Available")) {
-            System.out.println("No available room!");
-            return;
-        }
-
-        BookingNode booking = dequeue();
-        booking.room = room;
-        room.status = "Booked";
-
-        System.out.println("\nRoom successfully assigned!");
-        booking.displayBooking();
     }
 }

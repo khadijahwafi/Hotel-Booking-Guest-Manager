@@ -6,7 +6,7 @@ package hotelbookingguestmanager;
 
 /**
  *
- * @author User
+ * @author ADmin
  */
 public class RoomNode {
     public String roomNo;

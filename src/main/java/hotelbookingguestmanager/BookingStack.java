@@ -6,52 +6,42 @@ package hotelbookingguestmanager;
 
 /**
  *
- * @author User
+ * @author ADmin
  */
 public class BookingStack {
-    
-    // Menggunakan BookingNode sebagai asas untuk Stack
     private BookingNode top;
 
     public BookingStack() {
         this.top = null;
     }
 
-    // ============================
-    // PUSH - Tambah rekod ke dalam Stack (Simpan sejarah)
-    // ============================
+    // PUSH: add a booking record to the top of the stack
     public void push(BookingNode newBooking) {
         if (top == null) {
             top = newBooking;
         } else {
-            newBooking.next = top; // Node baru menunjuk ke top sedia ada
-            top = newBooking;      // Node baru menjadi top baru
+            newBooking.next = top;
+            top = newBooking;
         }
-        System.out.println("Record Pushed: Booking ID " + newBooking.bookingID + 
+        System.out.println("Record Pushed: Booking ID " + newBooking.bookingID +
                            " (Guest: " + newBooking.guest.name + ")");
     }
 
-    // ============================
-    // POP - Keluarkan rekod terakhir (Undo pembatalan / view latest check-out)
-    // ============================
+    // POP: remove and return the most recent record
     public BookingNode pop() {
         if (top == null) {
-            System.out.println("Stack is empty. No check-out history to undo.");
+            System.out.println("Stack is empty. No record to undo.");
             return null;
         }
-        
         BookingNode poppedNode = top;
-        top = top.next; // Alihkan top ke node seterusnya
-        poppedNode.next = null; // Putuskan sambungan
-        
-        System.out.println("Record Popped: Booking ID " + poppedNode.bookingID + 
+        top = top.next;
+        poppedNode.next = null;
+        System.out.println("Record Popped: Booking ID " + poppedNode.bookingID +
                            " has been removed from history.");
         return poppedNode;
     }
 
-    // ============================
-    // PEEK - Lihat rekod terakhir tanpa membuangnya
-    // ============================
+    // PEEK: view the most recent record without removing it
     public BookingNode peek() {
         if (top == null) {
             return null;
@@ -59,28 +49,23 @@ public class BookingStack {
         return top;
     }
 
-    // ============================
-    // DISPLAY - Display All History (LIFO - Last In First Out)
-    // ============================
+    // DISPLAY: show all history (LIFO)
     public void displayStack() {
         if (top == null) {
             System.out.println("No check-out or cancellation history available.");
             return;
         }
-        
         System.out.println("\n--- CHECK-OUT / CANCELLATION HISTORY (LATEST TO OLDEST) ---");
-        System.out.printf("%-12s %-15s %-10s %-12s %-10s\n", 
+        System.out.printf("%-12s %-15s %-10s %-12s %-10s\n",
                 "Booking ID", "Guest Name", "Room", "Total(RM)", "Status");
         System.out.println("------------------------------------------------------------------");
-        
         BookingNode current = top;
         while (current != null) {
             String roomNo = (current.room != null) ? current.room.roomNo : "-";
             String status = (current.room != null) ? current.room.status : "Cancelled";
-            
-            System.out.printf("%-12s %-15s %-10s %-12.2f %-10s\n", 
-                    current.bookingID, 
-                    current.guest.name, 
+            System.out.printf("%-12s %-15s %-10s %-12.2f %-10s\n",
+                    current.bookingID,
+                    current.guest.name,
                     roomNo,
                     current.total,
                     status);
