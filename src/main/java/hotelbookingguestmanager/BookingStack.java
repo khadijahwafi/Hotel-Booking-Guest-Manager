@@ -23,8 +23,7 @@ public class BookingStack {
             newBooking.next = top;
             top = newBooking;
         }
-        System.out.println("Record Pushed: Booking ID " + newBooking.bookingID +
-                           " (Guest: " + newBooking.guest.name + ")");
+        System.out.println("Record Pushed: Booking ID " + newBooking.bookingID + " (Guest: " + newBooking.guest.name + ")");
     }
 
     // POP: remove and return the most recent record
@@ -36,8 +35,7 @@ public class BookingStack {
         BookingNode poppedNode = top;
         top = top.next;
         poppedNode.next = null;
-        System.out.println("Record Popped: Booking ID " + poppedNode.bookingID +
-                           " has been removed from history.");
+        System.out.println("Record Popped: Booking ID " + poppedNode.bookingID + " has been removed from history.");
         return poppedNode;
     }
 
@@ -56,8 +54,7 @@ public class BookingStack {
             return;
         }
         System.out.println("\n--- CHECK-OUT / CANCELLATION HISTORY (LATEST TO OLDEST) ---");
-        System.out.printf("%-12s %-15s %-10s %-12s %-10s\n",
-                "Booking ID", "Guest Name", "Room", "Total(RM)", "Status");
+        System.out.printf("%-12s %-15s %-10s %-12s %-10s\n","Booking ID", "Guest Name", "Room", "Total(RM)", "Status");
         System.out.println("------------------------------------------------------------------");
         BookingNode current = top;
         while (current != null) {
