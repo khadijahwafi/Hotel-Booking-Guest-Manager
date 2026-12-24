@@ -193,7 +193,7 @@ public class BookingQueue {
         GuestNode guest = current.guest;
         BookingNode booking = guest.booking;
 
-        // Find room from Syairul's room linked list
+        // Find room from linked list
         RoomNode room = hotel.findRoom(current.requestedRoomNo);
 
         // Check room availability
@@ -218,7 +218,7 @@ public class BookingQueue {
         // Update room status
         room.status = "Booked";
 
-        // Register guest in Syairul's linked list
+        // Register guest in linked list
         hotel.addGuestRecord(guest);
 
         // Remove first guest from queue
