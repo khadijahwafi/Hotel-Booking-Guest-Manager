@@ -8,7 +8,6 @@ package hotelbookingguestmanager;
  *
  * @author User
  */
-
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 
