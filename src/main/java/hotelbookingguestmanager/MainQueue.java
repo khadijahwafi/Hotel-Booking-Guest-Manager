@@ -8,8 +8,6 @@ package hotelbookingguestmanager;
  *
  * @author ADmin
  */
-
-
 import java.util.Scanner;
 
 public class MainQueue {
