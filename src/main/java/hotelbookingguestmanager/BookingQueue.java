@@ -68,8 +68,7 @@ public class BookingQueue {
     }
 
     // ============================================
-    // ENQUEUE
-    // ADD GUEST TO WAITING QUEUE
+    // ENQUEUE ADD GUEST TO WAITING QUEUE
     // ============================================
     public void enqueue(String guestID,
                         String name,
@@ -175,8 +174,7 @@ public class BookingQueue {
     }
 
     // ============================================
-    // DEQUEUE
-    // PROCESS FIRST WAITING BOOKING
+    // DEQUEUE PROCESS FIRST WAITING BOOKING
     // ============================================
 
     public boolean dequeue() {
@@ -239,8 +237,7 @@ public class BookingQueue {
     }
 
     // ============================================
-    // PEEK
-    // VIEW FIRST WAITING GUEST
+    // PEEK VIEW FIRST WAITING GUEST
     // ============================================
     public GuestNode peek() {
 
