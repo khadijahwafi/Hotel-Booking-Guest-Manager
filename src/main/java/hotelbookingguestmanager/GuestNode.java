@@ -14,14 +14,27 @@ public class GuestNode {
     public String phone;
     public String icPassport;
 
-    // Pointer to the next guest node
+    public BookingNode booking; // relationship to booking
     public GuestNode next;
 
+    // Constructor 4-parameter (untuk Queue/Stack)
     public GuestNode(String guestID, String name, String phone, String icPassport) {
         this.guestID = guestID;
         this.name = name;
         this.phone = phone;
         this.icPassport = icPassport;
+        this.booking = null;
+        this.next = null;
+    }
+
+    // Constructor 5-parameter (untuk Linked List)
+    public GuestNode(String guestID, String name, String phone, String icPassport,
+                     BookingNode booking) {
+        this.guestID = guestID;
+        this.name = name;
+        this.phone = phone;
+        this.icPassport = icPassport;
+        this.booking = booking;
         this.next = null;
     }
 
