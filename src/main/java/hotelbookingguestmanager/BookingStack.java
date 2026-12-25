@@ -23,7 +23,7 @@ public class BookingStack {
             newBooking.next = top;
             top = newBooking;
         }
-        System.out.println("Record Pushed: Booking ID " + newBooking.bookingID +
+        System.out.println("Check-out recorded: Booking ID " + newBooking.bookingID +
                            " (Guest: " + newBooking.guest.name + ")");
     }
 
@@ -37,38 +37,34 @@ public class BookingStack {
         top = top.next;
         poppedNode.next = null;
         System.out.println("Record Popped: Booking ID " + poppedNode.bookingID +
-                           " has been removed from history.");
+                           " removed from history.");
         return poppedNode;
     }
 
     // PEEK: view the most recent record without removing it
     public BookingNode peek() {
-        if (top == null) {
-            return null;
-        }
+        if (top == null) return null;
         return top;
     }
 
     // DISPLAY: show all history (LIFO)
     public void displayStack() {
         if (top == null) {
-            System.out.println("No check-out or cancellation history available.");
+            System.out.println("No check-out history available.");
             return;
         }
-        System.out.println("\n--- CHECK-OUT / CANCELLATION HISTORY (LATEST TO OLDEST) ---");
-        System.out.printf("%-12s %-18s %-10s %-12s %-12s\n",
-                "Booking ID", "Guest Name", "Room", "Total(RM)", "Status");
-        System.out.println("--------------------------------------------------------------------------");
+        System.out.println("\n--- CHECK-OUT HISTORY (LATEST TO OLDEST) ---");
+        System.out.printf("%-12s %-18s %-10s %-12s\n",
+                "Booking ID", "Guest Name", "Room", "Total(RM)");
+        System.out.println("----------------------------------------------------------------");
         BookingNode current = top;
         while (current != null) {
             String roomNo = (current.room != null) ? current.room.roomNo : "-";
-            String status = (current.room != null) ? current.room.status : "Cancelled";
-            System.out.printf("%-12s %-18s %-10s %-12.2f %-12s\n",
+            System.out.printf("%-12s %-18s %-10s %-12.2f\n",
                     current.bookingID,
                     current.guest.name,
                     roomNo,
-                    current.total,
-                    status);
+                    current.total);
             current = current.next;
         }
     }

@@ -150,6 +150,16 @@ public class GuestLinkedList {
         }
     }
 
+    public void addGuestRecord(GuestNode guest) {
+    if (head == null) {
+        head = guest;
+    } else {
+        GuestNode current = head;
+        while (current.next != null) current = current.next;
+        current.next = guest;
+    }
+}
+    
     // ============================================
     // UPDATE (name, phone, room, check-in, check-out)
     // ============================================

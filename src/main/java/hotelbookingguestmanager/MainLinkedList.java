@@ -26,7 +26,7 @@ public class MainLinkedList {
             System.out.println("5. Display All Guests & Bookings");
             System.out.println("0. Exit");
             System.out.print("Enter your choice: ");
-
+        
             while (!input.hasNextInt()) {
                 System.out.print("Please enter a number only: ");
                 input.next();
