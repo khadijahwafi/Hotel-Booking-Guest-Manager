@@ -103,9 +103,6 @@ public class GuestLinkedList {
 
         room.status = "Booked";
 
-    // ADD: insert a new guest at the end of the list
-    public void addGuest(String guestID, String name, String phone, String icPassport) {
-        GuestNode newGuest = new GuestNode(guestID, name, phone, icPassport);
         if (head == null) {
             head = newGuest;
         } else {
@@ -116,23 +113,6 @@ public class GuestLinkedList {
         System.out.println("Guest " + name + " booked room " + roomNo +
                            " for " + nights + " night(s). Total: RM" + total);
     }
-    
-    public void addGuestRecord(GuestNode newGuest) {
-
-        if (head == null) {
-            head = newGuest;
-        } else {
-            GuestNode current = head;
-
-            while (current.next != null) {
-                current = current.next;
-            }
-
-            current.next = newGuest;
-        }
-
-        System.out.println("Guest successfully added to the linked list.");
-    }
 
     // ============================================
     // REMOVE
@@ -140,12 +120,9 @@ public class GuestLinkedList {
     public boolean removeGuest(String guestID) {
         if (head == null) {
             System.out.println("Guest list is empty.");
-    // REMOVE: delete a guest by Guest ID
-    public boolean removeGuest(String guestID) {
-        if (head == null) {
-            System.out.println("The guest list is empty.");
             return false;
         }
+
         if (head.guestID.equals(guestID)) {
             if (head.booking != null && head.booking.room != null) {
                 head.booking.room.status = "Available";
@@ -154,10 +131,12 @@ public class GuestLinkedList {
             System.out.println("Guest ID " + guestID + " removed. Room set to Available.");
             return true;
         }
+
         GuestNode current = head;
         while (current.next != null && !current.next.guestID.equals(guestID)) {
             current = current.next;
         }
+
         if (current.next == null) {
             System.out.println("Guest ID " + guestID + " not found.");
             return false;
@@ -171,13 +150,21 @@ public class GuestLinkedList {
         }
     }
 
+    public void addGuestRecord(GuestNode guest) {
+    if (head == null) {
+        head = guest;
+    } else {
+        GuestNode current = head;
+        while (current.next != null) current = current.next;
+        current.next = guest;
+    }
+}
+    
     // ============================================
     // UPDATE (name, phone, room, check-in, check-out)
     // ============================================
     public boolean updateGuest(String guestID, String newName, String newPhone,
                                String newRoomNo, String newCheckIn, String newCheckOut) {
-    // UPDATE: update guest phone and name
-    public boolean updateGuest(String guestID, String newPhone, String newName) {
         GuestNode current = head;
         while (current != null) {
             if (current.guestID.equals(guestID)) {
@@ -244,11 +231,6 @@ public class GuestLinkedList {
     // ============================================
     // DISPLAY
     // ============================================
-        System.out.println("Guest ID " + guestID + " was not found.");
-        return false;
-    }
-
-    // DISPLAY: show all guest records
     public void displayGuests() {
         if (head == null) {
             System.out.println("No guest records available.");
@@ -275,7 +257,6 @@ public class GuestLinkedList {
         }
     }
 
-    // Helper: find a guest node by ID
     public GuestNode findGuest(String guestID) {
         GuestNode current = head;
         while (current != null) {
