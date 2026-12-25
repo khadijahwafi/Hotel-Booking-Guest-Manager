@@ -139,7 +139,7 @@ public class BookingQueue {
             null
         );
 
-        // Create guest node using Syairul's constructor
+        // Create guest node using linkedlist constructor
         GuestNode guest = new GuestNode(
             guestID,
             name,
