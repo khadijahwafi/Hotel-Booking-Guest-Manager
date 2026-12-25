@@ -6,7 +6,7 @@ package hotelbookingguestmanager;
 
 /**
  *
- * @author User
+ * @author ADmin
  */
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
@@ -154,6 +154,9 @@ public class BookingQueue {
         QueueNode newNode = new QueueNode(guest, roomNo);
 
         // Insert into queue
+    // ENQUEUE: add booking to waiting queue
+    public void enqueue(BookingNode booking) {
+        QueueNode newNode = new QueueNode(booking);
         if (isEmpty()) {
 
             front = newNode;
@@ -179,6 +182,8 @@ public class BookingQueue {
 
     public boolean dequeue() {
 
+    // DEQUEUE: remove first booking
+    public BookingNode dequeue() {
         if (isEmpty()) {
 
             System.out.println("Waiting queue is empty.");
@@ -219,8 +224,8 @@ public class BookingQueue {
         hotel.addGuestRecord(guest);
 
         // Remove first guest from queue
+        BookingNode removedBooking = front.booking;
         front = front.next;
-
         if (front == null) {
             rear = null;
         }
@@ -241,6 +246,8 @@ public class BookingQueue {
     // ============================================
     public GuestNode peek() {
 
+    // PEEK: view first guest
+    public BookingNode peek() {
         if (isEmpty()) {
 
             System.out.println("Waiting queue is empty.");
@@ -265,6 +272,7 @@ public class BookingQueue {
     // ============================================
     // DISPLAY QUEUE
     // ============================================
+    // DISPLAY: show waiting queue
     public void displayQueue() {
 
         if (isEmpty()) {
@@ -302,6 +310,15 @@ public class BookingQueue {
             System.out.println("Check-out: " + booking.checkOutDate);
             System.out.println("Nights: " + booking.nights);
 
+        QueueNode current = front;
+        System.out.println("\n========== HOTEL WAITING QUEUE ==========");
+        while (current != null) {
+            BookingNode b = current.booking;
+            System.out.println("Booking ID: " + b.bookingID);
+            System.out.println("Guest Name: " + b.guest.name);
+            System.out.println("Check-in: " + b.checkInDate);
+            System.out.println("Nights: " + b.nights);
+            System.out.println("--------------------------------");
             current = current.next;
             position++;
         }
@@ -362,4 +379,5 @@ public class BookingQueue {
 
         return false;
     }
+}
 }
