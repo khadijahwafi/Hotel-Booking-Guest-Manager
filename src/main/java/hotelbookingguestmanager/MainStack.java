@@ -18,12 +18,12 @@ public class MainStack {
         int choice;
         do {
             System.out.println("\n==============================================");
-            System.out.println("  HISTORY STACK MENU (SYAIRUL & LUTFI)");
+            System.out.println("  CHECK-OUT HISTORY STACK MENU (SYAIRUL & LUTFI)");
             System.out.println("==============================================");
-            System.out.println("1. Record Check-out / Cancel (Push)");
-            System.out.println("2. View Latest Record (Peek)");
-            System.out.println("3. Undo Last Record (Pop)");
-            System.out.println("4. Display History (Display Stack)");
+            System.out.println("1. Record Check-Out (Push Stack)");
+            System.out.println("2. View Latest Record (Peek Stack)");
+            System.out.println("3. Undo Last Record (Pop Stack)");
+            System.out.println("4. Display All History");
             System.out.println("0. Exit");
             System.out.print("Enter your choice: ");
 
@@ -36,7 +36,7 @@ public class MainStack {
 
             switch (choice) {
                 case 1:
-                    System.out.println("\n--- RECORD CHECK-OUT / CANCEL (PUSH) ---");
+                    System.out.println("\n--- RECORD CHECK-OUT (PUSH) ---");
                     System.out.print("Enter Booking ID: ");
                     String bookingID = input.nextLine();
                     System.out.print("Enter Guest Name: ");
@@ -48,8 +48,9 @@ public class MainStack {
                     input.nextLine();
 
                     GuestNode guest = new GuestNode("N/A", guestName, "N/A", "N/A");
-                    RoomNode room = new RoomNode(roomNo, "Standard", total, "Checked-Out");
-                    BookingNode record = new BookingNode(bookingID, "N/A", "N/A", 0, total, guest, room);
+                    RoomNode room = new RoomNode(roomNo, "Standard", total, "Available");
+                    BookingNode record = new BookingNode(bookingID, "N/A", "N/A",
+                            0, total, guest, room);
 
                     historyStack.push(record);
                     break;
@@ -62,6 +63,7 @@ public class MainStack {
                     } else {
                         System.out.println("Latest Record -> Booking ID: " + latest.bookingID);
                         System.out.println("Guest Name: " + latest.guest.name);
+                        System.out.println("Room Number: " + latest.room.roomNo);
                         System.out.println("Total Amount: RM" + latest.total);
                     }
                     break;

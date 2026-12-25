@@ -56,14 +56,14 @@ public class BookingStack {
             return;
         }
         System.out.println("\n--- CHECK-OUT / CANCELLATION HISTORY (LATEST TO OLDEST) ---");
-        System.out.printf("%-12s %-15s %-10s %-12s %-10s\n",
+        System.out.printf("%-12s %-18s %-10s %-12s %-12s\n",
                 "Booking ID", "Guest Name", "Room", "Total(RM)", "Status");
-        System.out.println("------------------------------------------------------------------");
+        System.out.println("--------------------------------------------------------------------------");
         BookingNode current = top;
         while (current != null) {
             String roomNo = (current.room != null) ? current.room.roomNo : "-";
             String status = (current.room != null) ? current.room.status : "Cancelled";
-            System.out.printf("%-12s %-15s %-10s %-12.2f %-10s\n",
+            System.out.printf("%-12s %-18s %-10s %-12.2f %-12s\n",
                     current.bookingID,
                     current.guest.name,
                     roomNo,
