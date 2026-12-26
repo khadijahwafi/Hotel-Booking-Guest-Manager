@@ -10,14 +10,10 @@ package hotelbookingguestmanager;
  */
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
-
 public class BookingQueue {
-
-    // ============================================
+    
     // QUEUE NODE
-    // ============================================
     public class QueueNode {
-
         public GuestNode guest;
         public String requestedRoomNo;
         public QueueNode next;
@@ -29,56 +25,32 @@ public class BookingQueue {
         }
     }
 
-    // ============================================
     // QUEUE VARIABLES
-    // ============================================
     public QueueNode front;
     public QueueNode rear;
-
     public int size;
-
     // Shared GuestLinkedList object
     public GuestLinkedList hotel;
-
-    // ============================================
     // CONSTRUCTOR
-    // ============================================
     public BookingQueue(GuestLinkedList hotel) {
-
         this.hotel = hotel;
-
         front = null;
         rear = null;
         size = 0;
     }
 
-    // ============================================
     // CHECK WHETHER QUEUE IS EMPTY
-    // ============================================
-
     public boolean isEmpty() {
         return front == null;
     }
 
-    // ============================================
     // GET QUEUE SIZE
-    // ============================================
     public int getSize() {
         return size;
     }
 
-    // ============================================
-    // ENQUEUE
-    // ADD GUEST TO WAITING QUEUE
-    // ============================================
-    public void enqueue(String guestID,
-                        String name,
-                        String phone,
-                        String icPassport,
-                        String bookingID,
-                        String checkIn,
-                        String checkOut,
-                        String roomNo) {
+    // ENQUEUE ADD GUEST TO WAITING QUEUE
+    public void enqueue(String guestID, String name, String phone, String icPassport, String bookingID, String checkIn, String checkOut, String roomNo) {
 
         // Check whether guest already registered
         if (hotel.findGuest(guestID) != null) {
@@ -88,20 +60,16 @@ public class BookingQueue {
 
         // Check duplicate guest in waiting queue
         QueueNode check = front;
-
         while (check != null) {
-
             if (check.guest.guestID.equals(guestID)) {
                 System.out.println("Guest already in waiting queue.");
                 return;
             }
-
             check = check.next;
         }
 
         // Check whether requested room exists
         RoomNode room = hotel.findRoom(roomNo);
-
         if (room == null) {
             System.out.println("Room does not exist.");
             return;
@@ -109,45 +77,26 @@ public class BookingQueue {
 
         // Validate booking dates
         int nights;
-
         try {
-
             LocalDate in = LocalDate.parse(checkIn);
             LocalDate out = LocalDate.parse(checkOut);
 
             nights = (int) ChronoUnit.DAYS.between(in, out);
-
             if (nights <= 0) {
                 System.out.println("Check-out must be after check-in.");
                 return;
             }
-
         } catch (Exception e) {
-
             System.out.println("Invalid date format. Use YYYY-MM-DD.");
             return;
         }
 
         // Create booking node
-        BookingNode booking = new BookingNode(
-            bookingID,
-            checkIn,
-            checkOut,
-            nights,
-            0.0,
-            null,
-            null
-        );
+        BookingNode booking = new BookingNode( bookingID, checkIn, checkOut, nights, 0.0, null, null);
 
         // Create guest node using linkedlist constructor
-        GuestNode guest = new GuestNode(
-            guestID,
-            name,
-            phone,
-            icPassport,
-            booking
-        );
-
+        GuestNode guest = new GuestNode(guestID, name, phone, icPassport, booking);
+        
         // Connect guest and booking
         booking.guest = guest;
 
@@ -156,12 +105,10 @@ public class BookingQueue {
 
         // Insert into queue
         if (isEmpty()) {
-
             front = newNode;
             rear = newNode;
 
         } else {
-
             rear.next = newNode;
             rear = newNode;
         }
@@ -174,21 +121,14 @@ public class BookingQueue {
         System.out.println("Requested Room: " + roomNo);
     }
 
-    // ============================================
-    // DEQUEUE
-    // PROCESS FIRST WAITING BOOKING
-    // ============================================
-
+    // DEQUEUE PROCESS FIRST WAITING BOOKING
     public boolean dequeue() {
-
         if (isEmpty()) {
-
             System.out.println("Waiting queue is empty.");
             return false;
         }
 
         QueueNode current = front;
-
         GuestNode guest = current.guest;
         BookingNode booking = guest.booking;
 
@@ -198,7 +138,6 @@ public class BookingQueue {
         // Check room availability
         if (room == null ||
             !room.status.equalsIgnoreCase("Available")) {
-
             System.out.println("\nRequested room is not available.");
             System.out.println("Guest remains in waiting queue.");
 
@@ -234,90 +173,55 @@ public class BookingQueue {
         System.out.println("Booking ID: " + booking.bookingID);
         System.out.println("Room Number: " + room.roomNo);
         System.out.println("Total Price: RM" + booking.total);
-
         return true;
     }
 
-    // ============================================
-    // PEEK
-    // VIEW FIRST WAITING GUEST
-    // ============================================
+    // PEEK VIEW FIRST WAITING GUEST
     public GuestNode peek() {
-
         if (isEmpty()) {
-
             System.out.println("Waiting queue is empty.");
             return null;
         }
 
         System.out.println("\n--- NEXT WAITING GUEST ---");
-
         front.guest.displayGuest();
-
-        System.out.println(
-            "Booking ID: " + front.guest.booking.bookingID
-        );
-
-        System.out.println(
-            "Requested Room: " + front.requestedRoomNo
-        );
-
+        System.out.println("Booking ID: " + front.guest.booking.bookingID);
+        System.out.println("Requested Room: " + front.requestedRoomNo);
         return front.guest;
     }
 
-    // ============================================
     // DISPLAY QUEUE
-    // ============================================
     public void displayQueue() {
-
         if (isEmpty()) {
-
             System.out.println("Waiting queue is empty.");
             return;
         }
 
         System.out.println("\n--- BOOKING WAITING QUEUE ---");
-
         System.out.println("Total Waiting Guests: " + size);
-
         QueueNode current = front;
 
         int position = 1;
-
         while (current != null) {
-
             GuestNode guest = current.guest;
             BookingNode booking = guest.booking;
-
             System.out.println("\nQueue Position: " + position);
-
             System.out.println("Guest ID: " + guest.guestID);
             System.out.println("Guest Name: " + guest.name);
             System.out.println("Phone: " + guest.phone);
-
             System.out.println("Booking ID: " + booking.bookingID);
-
-            System.out.println(
-                "Requested Room: " + current.requestedRoomNo
-            );
-
+            System.out.println("Requested Room: " + current.requestedRoomNo);
             System.out.println("Check-in: " + booking.checkInDate);
             System.out.println("Check-out: " + booking.checkOutDate);
             System.out.println("Nights: " + booking.nights);
-
             current = current.next;
             position++;
         }
     }
 
-    // ============================================
-    // CANCEL BOOKING
-    // REMOVE GUEST FROM WAITING QUEUE
-    // ============================================
+    // CANCEL BOOKING REMOVE GUEST FROM WAITING QUEUE
     public boolean cancelBooking(String guestID) {
-
         if (isEmpty()) {
-
             System.out.println("Waiting queue is empty.");
             return false;
         }
@@ -326,43 +230,29 @@ public class BookingQueue {
         QueueNode previous = null;
 
         while (current != null) {
-
             if (current.guest.guestID.equals(guestID)) {
-
                 if (previous == null) {
-
                     front = current.next;
-
                 } else {
-
                     previous.next = current.next;
                 }
-
                 if (current == rear) {
                     rear = previous;
                 }
-
                 size--;
-
+                
                 if (front == null) {
                     rear = null;
                 }
-
-                System.out.println(
-                    "Waiting booking cancelled successfully."
-                );
-
+                System.out.println("Waiting booking cancelled successfully.");
                 System.out.println("Guest ID: " + guestID);
-
                 return true;
             }
-
             previous = current;
             current = current.next;
         }
 
         System.out.println("Guest not found in waiting queue.");
-
         return false;
     }
 }
