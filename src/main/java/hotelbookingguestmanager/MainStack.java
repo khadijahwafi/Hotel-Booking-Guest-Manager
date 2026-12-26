@@ -27,7 +27,7 @@ public class MainStack {
         int choice;
         do {
             System.out.println("\n==============================================");
-            System.out.println("   CHECK-OUT STACK MENU (SYAIRUL & LUTFI)");
+            System.out.println("   CHECK-OUT STACK MENU ");
             System.out.println("==============================================");
             System.out.println("1. Record Check-Out (Push from Linked List)");
             System.out.println("2. View Latest Check-Out (Peek)");

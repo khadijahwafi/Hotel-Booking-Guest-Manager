@@ -25,7 +25,7 @@ public class HotelBookingGuestManager {
             System.out.println("\n==============================================");
             System.out.println("      HOTEL BOOKING AND GUEST MANAGER");
             System.out.println("==============================================");
-            System.out.println("--- LINKED LIST (SYAIRUL) ---");
+            System.out.println("--- LINKED LIST ---");
             System.out.println("1. Display All Rooms (Check Availability)");
             System.out.println("2. Add New Guest + Booking (Auto Price)");
             System.out.println("3. Remove Guest (Free Room)");
@@ -38,7 +38,7 @@ public class HotelBookingGuestManager {
             System.out.println("9. Display All Waiting Guests");
             System.out.println("10. Cancel Waiting Booking");
             System.out.println("11. Display Queue Size");
-            System.out.println("\n--- CHECK-OUT STACK (SYAIRUL & LUTFI) ---");
+            System.out.println("\n--- CHECK-OUT STACK ---");
             System.out.println("12. Record Check-Out (Push)");
             System.out.println("13. View Latest Check-Out (Peek)");
             System.out.println("14. Undo Last Check-Out (Pop)");
@@ -56,9 +56,9 @@ public class HotelBookingGuestManager {
 
             switch (choice) {
 
-                // ============================================
-                // LINKED LIST OPERATIONS (SYAIRUL)
-                // ============================================
+                // ======================
+                // LINKED LIST OPERATIONS 
+                // ======================
                 case 1:
                     guestList.displayRooms();
                     break;
