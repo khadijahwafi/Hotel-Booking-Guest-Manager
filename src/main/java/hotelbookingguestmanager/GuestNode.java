@@ -17,7 +17,7 @@ public class GuestNode {
     public BookingNode booking; // relationship to booking
     public GuestNode next;
 
-    // Constructor 4-parameter (untuk Queue/Stack)
+    // Constructor 4-parameter (Queue/Stack)
     public GuestNode(String guestID, String name, String phone, String icPassport) {
         this.guestID = guestID;
         this.name = name;
@@ -27,7 +27,7 @@ public class GuestNode {
         this.next = null;
     }
 
-    // Constructor 5-parameter (untuk Linked List)
+    // Constructor 5-parameter (Linked List)
     public GuestNode(String guestID, String name, String phone, String icPassport,
                      BookingNode booking) {
         this.guestID = guestID;
