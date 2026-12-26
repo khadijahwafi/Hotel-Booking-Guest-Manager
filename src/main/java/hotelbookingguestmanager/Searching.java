@@ -1,0 +1,126 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package hotelbookingguestmanager;
+import java.util.Scanner;
+
+/**
+ *
+ * @author User
+ */
+public class Searching {
+    
+    //searching for guest id and name
+     public static GuestNode findGuest(GuestNode head, String searchValue, int choice) {
+    GuestNode current = head;
+    GuestNode firstMatch = null;
+
+    while (current != null) {
+        if (choice == 1 && current.guestID.equalsIgnoreCase(searchValue)) {
+            current.displayGuest();
+            return current;
+        }
+        else if (choice == 2 && current.name.equalsIgnoreCase(searchValue)) {
+            current.displayGuest();
+
+            if (firstMatch == null) {
+                firstMatch = current;
+            }
+        }
+
+        current = current.next;
+    }
+
+    if (firstMatch == null) {
+        System.out.println("Guest not found.");
+    }
+
+    return firstMatch;
+}    
+     
+    //search guest id using linear sequesntial search
+    public static void SearchGuestID(GuestLinkedList guestList, Scanner input){
+       
+        System.out.println("Enter Guest ID: ");
+        String guestID = input.nextLine();
+        
+        GuestNode result = findGuest(guestList.getHead(), guestID, 1);
+        
+        if (result != null){
+            System.out.println("Guest Found!");
+        }
+        else{
+            System.out.println("Couldn't find the guest you were searching for.");
+        }
+        
+    }
+    
+    //search guest name using lineaar sequesntial search 
+    public static void SearchGuestName(GuestLinkedList guestList, Scanner input){
+        
+        System.out.println("Enter Guest Name: ");
+        String name = input.nextLine();
+        
+        GuestNode result = findGuest(guestList.getHead(), name, 2);
+        
+        if (result != null){
+            System.out.println("Guest Found!");
+        }
+        else{
+            System.out.println("Couldnt find the quest you searched.");
+        }
+    }
+   
+    public static BookingNode findBooking(BookingNode[] bookings, String searchValue, int choice) {
+
+    for (int i = 0; i < bookings.length; i++) {
+
+        if (choice == 1 && bookings[i].bookingID.equalsIgnoreCase(searchValue)) {
+            bookings[i].displayBooking();
+            return bookings[i];
+        }
+        else if (choice == 2 && bookings[i].room != null &&
+                 bookings[i].room.roomNo.equalsIgnoreCase(searchValue)) {
+            bookings[i].displayBooking();
+            return bookings[i];
+        }
+    }
+
+    return null;
+}
+    //search booking id using linear sequesntial search
+    public static void SearchBooking(BookingQueue queue, Scanner input){
+        
+        System.out.println("Enter the booking ID: ");
+        String bookingID = input.nextLine(); 
+        
+        BookingNode[] bookings = queue.getAllBookings();
+        BookingNode result = findBooking(bookings, bookingID, 1);
+
+        if (result != null){
+            System.out.println("Booking found!");
+        }
+        else{
+            System.out.println("No booking found.");
+        }
+    }
+    
+    //search room number using linear sequesntial search
+    public static void SearchRoom(BookingQueue queue, Scanner input){
+        
+        System.out.println("Enter the room number: ");
+        String roomNum = input.nextLine();
+        
+        BookingNode[] bookings = queue.getAllBookings();
+BookingNode result = findBooking(bookings, roomNum, 2);
+        
+        if (result != null){
+            System.out.println("Room number found!");
+        }
+        else{
+            System.out.println("No room number found.");
+        }
+    }
+    
+}

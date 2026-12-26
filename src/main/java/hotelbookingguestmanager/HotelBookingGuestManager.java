@@ -40,7 +40,12 @@ public class HotelBookingGuestManager {
             System.out.println("10. View Latest Record (Peek Stack)");
             System.out.println("11. Undo Last Record (Pop Stack)");
             System.out.println("12. Display History (Display Stack)");
-            System.out.println("\n13. Exit");
+            System.out.println("\n--- SEARCHING ---");
+            System.out.println("13. Search Guest by ID");
+            System.out.println("14. Search Guest by Name");
+            System.out.println("15. Search Booking by ID");
+            System.out.println("16. Search Room by Number");
+            System.out.println("\n17. Exit");
             System.out.println("==============================================");
             System.out.print("Enter your choice: ");
 
@@ -212,11 +217,30 @@ public class HotelBookingGuestManager {
                 case 12:
                     historyStack.displayStack();
                     break;
+                    
+                // ==========================================
+                // SEARCHING (KHADIJAH)
+                // ==========================================
+                case 13:
+                    Searching.SearchGuestID(guestList, input);
+                    break;
+                    
+                case 14:
+                    Searching.SearchGuestName(guestList, input);
+                    break;
+                    
+                case 15:
+                    Searching.SearchBooking(queue, input);
+                    break;
+                    
+                case 16:
+                    Searching.SearchRoom(queue, input);
+                    break;
 
                 // ==========================================
                 // EXIT
                 // ==========================================
-                case 13:
+                case 17:
                     System.out.println("\nThank you for using the system!");
                     break;
 
@@ -224,7 +248,7 @@ public class HotelBookingGuestManager {
                     System.out.println("\nInvalid choice! Please try again.");
             }
 
-        } while (choice != 13);
+        } while (choice != 17);
 
         input.close();
     }
