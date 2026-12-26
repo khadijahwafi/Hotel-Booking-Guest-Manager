@@ -15,14 +15,12 @@ public class BookingNode {
     public int nights;
     public double total;
 
-    // Relationship with Guest and Room
     public GuestNode guest;
     public RoomNode room;
-
-    // Pointer for Linked List / Queue / Stack
     public BookingNode next;
 
-    public BookingNode(String bookingID, String checkInDate, String checkOutDate, int nights, double total, GuestNode guest, RoomNode room) {
+    public BookingNode(String bookingID, String checkInDate, String checkOutDate,
+                       int nights, double total, GuestNode guest, RoomNode room) {
         this.bookingID = bookingID;
         this.checkInDate = checkInDate;
         this.checkOutDate = checkOutDate;
@@ -35,17 +33,11 @@ public class BookingNode {
 
     public void displayBooking() {
         System.out.println("\nBooking ID: " + bookingID);
-        if (guest != null) {
-            System.out.println("Guest Name: " + guest.name);
-        }
-        if (room == null) {
-            System.out.println("Room: Waiting for available room");
-        } else {
-            System.out.println("Room Number: " + room.roomNo);
-        }
+        if (guest != null) System.out.println("Guest Name: " + guest.name);
+        if (room != null) System.out.println("Room Number: " + room.roomNo);
         System.out.println("Check-in Date: " + checkInDate);
         System.out.println("Check-out Date: " + checkOutDate);
         System.out.println("Nights: " + nights);
-        System.out.println("Total Price: RM" + total);
+        System.out.printf("Total Price: RM%.2f\n", total);
     }
 }
