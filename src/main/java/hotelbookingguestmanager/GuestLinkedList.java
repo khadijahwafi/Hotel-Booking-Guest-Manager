@@ -114,9 +114,9 @@ public class GuestLinkedList {
                            " for " + nights + " night(s). Total: RM" + total);
     }
 
-    // ============================================
+    // =======
     // REMOVE
-    // ============================================
+    // =======
     public boolean removeGuest(String guestID) {
         if (head == null) {
             System.out.println("Guest list is empty.");
@@ -256,7 +256,11 @@ public class GuestLinkedList {
             current = current.next;
         }
     }
-
+    
+ public GuestNode getHead(){
+        return head;
+    }
+ 
     public GuestNode findGuest(String guestID) {
         GuestNode current = head;
         while (current != null) {
