@@ -15,18 +15,19 @@ public class HotelBookingGuestManager {
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
 
-        // Shared Linked List (used by all structures)
+        // Shared Data Structures
         GuestLinkedList guestList = new GuestLinkedList();
         BookingQueue queue = new BookingQueue(guestList);
         BookingStack historyStack = new BookingStack();
+        SortingManager sorter = new SortingManager();
 
         int choice;
         do {
-            System.out.println("\n==============================================");
-            System.out.println("      HOTEL BOOKING AND GUEST MANAGER");
-            System.out.println("==============================================");
-            System.out.println("--- LINKED LIST ---");
-            System.out.println("1. Display All Rooms (Check Availability)");
+            System.out.println("\n==================================================");
+            System.out.println("       HOTEL BOOKING AND GUEST MANAGER");
+            System.out.println("==================================================");
+            System.out.println("--- LINKED LIST (SYAIRUL) ---");
+            System.out.println("1. Display All Rooms");
             System.out.println("2. Add New Guest + Booking (Auto Price)");
             System.out.println("3. Remove Guest (Free Room)");
             System.out.println("4. Update Guest / Room / Dates");
@@ -38,13 +39,27 @@ public class HotelBookingGuestManager {
             System.out.println("9. Display All Waiting Guests");
             System.out.println("10. Cancel Waiting Booking");
             System.out.println("11. Display Queue Size");
-            System.out.println("\n--- CHECK-OUT STACK ---");
+            System.out.println("\n--- CHECK-OUT STACK (SYAIRUL & LUTFI) ---");
             System.out.println("12. Record Check-Out (Push)");
             System.out.println("13. View Latest Check-Out (Peek)");
             System.out.println("14. Undo Last Check-Out (Pop)");
             System.out.println("15. Display Check-Out History");
+            System.out.println("\n--- SEARCHING (KHADIJAH) ---");
+            System.out.println("16. Search Guest by ID");
+            System.out.println("17. Search Guest by Name");
+            System.out.println("18. Search Booking by Booking ID");
+            System.out.println("19. Search Room by Room Number");
+            System.out.println("\n--- SORTING (IRDINA) ---");
+            System.out.println("20. Sort by Check-In Date (Ascending)");
+            System.out.println("21. Sort by Check-In Date (Descending)");
+            System.out.println("22. Sort by Nights (Ascending)");
+            System.out.println("23. Sort by Nights (Descending)");
+            System.out.println("24. Sort by Guest Name (A-Z)");
+            System.out.println("25. Sort by Guest Name (Z-A)");
+            System.out.println("26. Sort by Total Price (Low to High)");
+            System.out.println("27. Sort by Total Price (High to Low)");
             System.out.println("\n0. Exit");
-            System.out.println("==============================================");
+            System.out.println("==================================================");
             System.out.print("Enter your choice: ");
 
             while (!input.hasNextInt()) {
@@ -56,9 +71,9 @@ public class HotelBookingGuestManager {
 
             switch (choice) {
 
-                // ======================
-                // LINKED LIST OPERATIONS 
-                // ======================
+                // ============================================
+                // LINKED LIST OPERATIONS (SYAIRUL)
+                // ============================================
                 case 1:
                     guestList.displayRooms();
                     break;
@@ -224,6 +239,39 @@ public class HotelBookingGuestManager {
                     break;
 
                 // ============================================
+                // SEARCHING OPERATIONS (KHADIJAH)
+                // ============================================
+                case 16:
+                    Searching.SearchGuestID(guestList, input);
+                    break;
+
+                case 17:
+                    Searching.SearchGuestName(guestList, input);
+                    break;
+
+                case 18:
+                    Searching.SearchBooking(guestList, input);
+                    break;
+
+                case 19:
+                    Searching.SearchRoom(guestList, input);
+                    break;
+
+                // ============================================
+                // SORTING OPERATIONS (IRDINA)
+                // ============================================
+                case 20:
+                case 21:
+                case 22:
+                case 23:
+                case 24:
+                case 25:
+                case 26:
+                case 27:
+                    performSort(choice, guestList, sorter);
+                    break;
+
+                // ============================================
                 // EXIT
                 // ============================================
                 case 0:
@@ -237,5 +285,38 @@ public class HotelBookingGuestManager {
         } while (choice != 0);
 
         input.close();
+    }
+
+    // ============================================
+    // SORTING HELPER
+    // ============================================
+    private static void performSort(int choice, GuestLinkedList guestList, SortingManager sorter) {
+        BookingNode[] bookings = guestList.getAllBookings();
+        if (bookings.length == 0) {
+            System.out.println("No bookings to sort.");
+            return;
+        }
+
+        switch (choice) {
+            case 20: sorter.bubbleSortByCheckInDate(bookings, true); break;
+            case 21: sorter.bubbleSortByCheckInDate(bookings, false); break;
+            case 22: sorter.bubbleSortByNights(bookings, true); break;
+            case 23: sorter.bubbleSortByNights(bookings, false); break;
+            case 24: sorter.bubbleSortByGuestName(bookings, true); break;
+            case 25: sorter.bubbleSortByGuestName(bookings, false); break;
+            case 26: sorter.bubbleSortByPrice(bookings, true); break;
+            case 27: sorter.bubbleSortByPrice(bookings, false); break;
+        }
+
+        System.out.println("\n--- SORTED BOOKINGS ---");
+        System.out.printf("%-10s %-18s %-12s %-12s %-8s %-10s\n",
+                "Booking", "Guest Name", "Check-In", "Check-Out", "Nights", "Total(RM)");
+        System.out.println("-------------------------------------------------------------------------------");
+        for (BookingNode b : bookings) {
+            System.out.printf("%-10s %-18s %-12s %-12s %-8d %-10.2f\n",
+                    b.bookingID, b.guest.name,
+                    b.checkInDate, b.checkOutDate,
+                    b.nights, b.total);
+        }
     }
 }
