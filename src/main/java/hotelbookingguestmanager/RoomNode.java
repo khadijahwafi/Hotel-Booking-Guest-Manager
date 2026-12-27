@@ -12,9 +12,7 @@ public class RoomNode {
     public String roomNo;
     public String type;
     public double price;
-    public String status; // Available / Booked
-
-    // Pointer to the next room node
+    public String status;
     public RoomNode next;
 
     public RoomNode(String roomNo, String type, double price, String status) {
@@ -26,9 +24,6 @@ public class RoomNode {
     }
 
     public void displayRoom() {
-        System.out.println("Room Number: " + roomNo);
-        System.out.println("Room Type: " + type);
-        System.out.println("Room Price: RM" + price);
-        System.out.println("Room Status: " + status);
+        System.out.printf("%-8s %-12s RM%-10.2f %-12s\n", roomNo, type, price, status);
     }
 }
