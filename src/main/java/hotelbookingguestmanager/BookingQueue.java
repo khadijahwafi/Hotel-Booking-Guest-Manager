@@ -17,6 +17,7 @@ public class BookingQueue {
         public GuestNode guest;
         public String requestedRoomNo;
         public QueueNode next;
+        private BookingNode booking;
 
         public QueueNode(GuestNode guest, String requestedRoomNo) {
             this.guest = guest;
@@ -255,4 +256,25 @@ public class BookingQueue {
         System.out.println("Guest not found in waiting queue.");
         return false;
     }
+    public BookingNode[] getAllBookings() {
+    int count = 0;
+    QueueNode current = front;
+
+    while (current != null) {
+        count++;
+        current = current.next;
+    }
+
+    BookingNode[] bookings = new BookingNode[count];
+
+    current = front;
+    int i = 0;
+
+    while (current != null) {
+        bookings[i] = current.booking;
+        i++;
+        current = current.next;
+    }
+    return bookings;
+   }
 }

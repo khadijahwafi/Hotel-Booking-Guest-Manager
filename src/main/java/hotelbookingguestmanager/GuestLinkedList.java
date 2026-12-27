@@ -43,6 +43,9 @@ public class GuestLinkedList {
         }
     }
 
+    // ============================================
+    // FIND ROOM / GUEST
+    // ============================================
     public RoomNode findRoom(String roomNo) {
         RoomNode current = roomHead;
         while (current != null) {
@@ -52,6 +55,58 @@ public class GuestLinkedList {
         return null;
     }
 
+    public GuestNode findGuest(String guestID) {
+        GuestNode current = head;
+        while (current != null) {
+            if (current.guestID.equals(guestID)) return current;
+            current = current.next;
+        }
+        return null;
+    }
+
+    // ============================================
+    // GETTERS FOR SEARCHING / SORTING
+    // ============================================
+    public GuestNode getHead() {
+        return head;
+    }
+
+    public BookingNode[] getAllBookings() {
+        int count = 0;
+        GuestNode current = head;
+        while (current != null) {
+            if (current.booking != null) count++;
+            current = current.next;
+        }
+
+        BookingNode[] arr = new BookingNode[count];
+        current = head;
+        int i = 0;
+        while (current != null) {
+            if (current.booking != null) {
+                arr[i++] = current.booking;
+            }
+            current = current.next;
+        }
+        return arr;
+    }
+
+    // ============================================
+    // ADD GUEST RECORD (for Queue dequeue / Stack undo)
+    // ============================================
+    public void addGuestRecord(GuestNode guest) {
+        if (head == null) {
+            head = guest;
+        } else {
+            GuestNode current = head;
+            while (current.next != null) current = current.next;
+            current.next = guest;
+        }
+    }
+
+    // ============================================
+    // DISPLAY ROOMS
+    // ============================================
     public void displayRooms() {
         System.out.println("\n--- HOTEL ROOMS (5 FIXED ROOMS) ---");
         System.out.printf("%-8s %-12s %-10s %-12s\n", "RoomNo", "Type", "Price", "Status");
@@ -64,7 +119,7 @@ public class GuestLinkedList {
     }
 
     // ============================================
-    // ADD GUEST + BOOKING
+    // ADD GUEST + BOOKING (auto-calc nights & total)
     // ============================================
     public void addGuest(String guestID, String name, String phone, String ic,
                          String bookingID, String checkIn, String checkOut,
@@ -114,9 +169,9 @@ public class GuestLinkedList {
                            " for " + nights + " night(s). Total: RM" + total);
     }
 
-    // =======
-    // REMOVE
-    // =======
+    // ============================================
+    // REMOVE GUEST (frees room)
+    // ============================================
     public boolean removeGuest(String guestID) {
         if (head == null) {
             System.out.println("Guest list is empty.");
@@ -150,18 +205,8 @@ public class GuestLinkedList {
         }
     }
 
-    public void addGuestRecord(GuestNode guest) {
-    if (head == null) {
-        head = guest;
-    } else {
-        GuestNode current = head;
-        while (current.next != null) current = current.next;
-        current.next = guest;
-    }
-}
-    
     // ============================================
-    // UPDATE (name, phone, room, check-in, check-out)
+    // UPDATE GUEST / ROOM / DATES
     // ============================================
     public boolean updateGuest(String guestID, String newName, String newPhone,
                                String newRoomNo, String newCheckIn, String newCheckOut) {
@@ -177,7 +222,6 @@ public class GuestLinkedList {
                     return false;
                 }
 
-                // Validate new dates
                 int newNights;
                 try {
                     LocalDate in = LocalDate.parse(newCheckIn);
@@ -192,7 +236,6 @@ public class GuestLinkedList {
                     return false;
                 }
 
-                // Handle room change if different
                 RoomNode newRoom = b.room;
                 if (!b.room.roomNo.equals(newRoomNo)) {
                     newRoom = findRoom(newRoomNo);
@@ -209,7 +252,6 @@ public class GuestLinkedList {
                     b.room = newRoom;
                 }
 
-                // Update dates, nights, total
                 b.checkInDate = newCheckIn;
                 b.checkOutDate = newCheckOut;
                 b.nights = newNights;
@@ -229,7 +271,7 @@ public class GuestLinkedList {
     }
 
     // ============================================
-    // DISPLAY
+    // DISPLAY GUESTS
     // ============================================
     public void displayGuests() {
         if (head == null) {
@@ -255,18 +297,5 @@ public class GuestLinkedList {
                     (b != null ? b.total : 0.0));
             current = current.next;
         }
-    }
-    
- public GuestNode getHead(){
-        return head;
-    }
- 
-    public GuestNode findGuest(String guestID) {
-        GuestNode current = head;
-        while (current != null) {
-            if (current.guestID.equals(guestID)) return current;
-            current = current.next;
-        }
-        return null;
     }
 }
